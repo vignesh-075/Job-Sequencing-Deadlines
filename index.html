@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Sequencing with Deadlines - Algorithm Visualizer</title>
+    <link rel="stylesheet" href="futuristic-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+        <div class="neural-network">
+            <div class="node node-1"></div>
+            <div class="node node-2"></div>
+            <div class="node node-3"></div>
+            <div class="node node-4"></div>
+            <div class="connection connection-1"></div>
+            <div class="connection connection-2"></div>
+            <div class="connection connection-3"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header class="futuristic-header">
+            <div class="header-glow"></div>
+            <div class="logo-section">
+                <div class="holographic-logo">
+                    <div class="logo-core">
+                        <div class="logo-ring ring-1"></div>
+                        <div class="logo-ring ring-2"></div>
+                        <div class="logo-ring ring-3"></div>
+                        <div class="logo-center"><i class="fas fa-clock"></i></div>
+                    </div>
+                </div>
+                <div class="university-info">
+                    <h1 class="glitch-text" data-text="AURORA'S HIGHER EDUCATION AND RESEARCH ACADEMY">
+                        AURORA'S HIGHER EDUCATION AND RESEARCH ACADEMY
+                    </h1>
+                    <div class="department-badge">
+                        <span class="badge-glow"></span>
+                        DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="hero-section">
+                <div class="project-badge">
+                    <span class="badge-text">PROJECT</span>
+                    <div class="badge-particles"></div>
+                </div>
+                
+                <div class="title-container">
+                    <h1 class="main-title">
+                        <span class="title-part">Job Sequencing with</span>
+                        <span class="title-highlight">Deadlines</span>
+                    </h1>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="subtitle-container">
+                    <div class="department-center">
+                        <span class="dept-badge">🎓</span>
+                        <h3 class="subtitle">DESIGN AND ANALYSIS OF ALGORITHMS</h3>
+                        <span class="dept-badge">🎓</span>
+                    </div>
+                    <div class="learning-group-tag">
+                        <span class="tag-icon">👥</span>
+                        LEARNING GROUP - 6
+                    </div>
+                </div>
+
+                <!-- 3D Action Button -->
+                <div class="action-section">
+                    <button class="quantum-button" onclick="window.location.href='web/index.html'">
+                        <div class="button-bg"></div>
+                        <div class="button-content">
+                            <span class="button-icon">🚀</span>
+                            <span class="button-text">Dive Into Our Project</span>
+                            <span class="button-arrow">→</span>
+                        </div>
+                        <div class="button-particles"></div>
+                    </button>
+                </div>
+
+                <!-- Algorithm Preview Cards -->
+                <div class="problems-showcase">
+                    <h3 class="showcase-title">Algorithm Features</h3>
+                    <div class="problem-gallery">
+                        <div class="problem-cube" data-problem="basic">
+                            <div class="cube-face front">
+                                <div class="problem-visual basic-visual">
+                                    <div class="algorithm-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <div class="complexity-badge">O(n²)</div>
+                                </div>
+                                <h4>Basic Algorithm</h4>
+                                <p>Simple Implementation</p>
+                            </div>
+                        </div>
+
+                        <div class="problem-cube" data-problem="optimized">
+                            <div class="cube-face front">
+                                <div class="problem-visual optimized-visual">
+                                    <div class="algorithm-icon">
+                                        <i class="fas fa-rocket"></i>
+                                    </div>
+                                    <div class="complexity-badge">O(n log n)</div>
+                                </div>
+                                <h4>Optimized Algorithm</h4>
+                                <p>Advanced Implementation</p>
+                            </div>
+                        </div>
+
+                        <div class="problem-cube" data-problem="visualization">
+                            <div class="cube-face front">
+                                <div class="problem-visual visualization-visual">
+                                    <div class="algorithm-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="timeline-preview"></div>
+                                </div>
+                                <h4>Interactive Visualization</h4>
+                                <p>Step-by-step Execution</p>
+                            </div>
+                        </div>
+
+                        <div class="problem-cube" data-problem="scenarios">
+                            <div class="cube-face front">
+                                <div class="problem-visual scenarios-visual">
+                                    <div class="algorithm-icon">
+                                        <i class="fas fa-store"></i>
+                                    </div>
+                                    <div class="scenario-icons">
+                                        <i class="fab fa-amazon"></i>
+                                        <i class="fas fa-industry"></i>
+                                    </div>
+                                </div>
+                                <h4>Real-World Scenarios</h4>
+                                <p>Amazon, Manufacturing & More</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team & Instructor Info -->
+                <div class="info-panels">
+                    <div class="info-panel instructor-panel">
+                        <div class="panel-header">
+                            <div class="panel-icon">👨‍🏫</div>
+                            <h4>COURSE INSTRUCTOR</h4>
+                        </div>
+                        <div class="instructor-card">
+                            <div class="instructor-avatar">
+                                <div class="avatar-ring"></div>
+                                <span class="avatar-initial">BP</span>
+                            </div>
+                            <div class="instructor-details">
+                                <h5>Dr. B. PANNALAL</h5>
+                                <p>Assistant Professor</p>
+                                <span class="department-tag">Computer Science Engineering</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-panel students-panel">
+                        <div class="panel-header">
+                            <div class="panel-icon">👥</div>
+                            <h4>TEAM MEMBERS</h4>
+                        </div>
+                        <div class="students-grid">
+                            <div class="student-card">
+                                <div class="student-avatar">PV</div>
+                                <div class="student-info">
+                                    <h6>P. VIGNESH</h6>
+                                    <span class="student-id">231U1R1075</span>
+                                </div>
+                            </div>
+                            <div class="student-card">
+                                <div class="student-avatar">PK</div>
+                                <div class="student-info">
+                                    <h6>P. KUSHIRUDHHIN</h6>
+                                    <span class="student-id">231U1R1092</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Showcase -->
+                <div class="features-showcase">
+                    <h3 class="features-title">Advanced Features</h3>
+                    <div class="features-grid">
+                        <div class="feature-card ai-card">
+                            <div class="feature-bg"></div>
+                            <div class="card-3d-container">
+                                <div class="feature-icon">
+                                    <div class="algorithm-icon">
+                                        <i class="fas fa-brain"></i>
+                                        <div class="icon-glow"></div>
+                                    </div>
+                                </div>
+                                <h4>Greedy Algorithm</h4>
+                                <p>Optimal job scheduling using greedy approach for maximum profit</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card performance-card">
+                            <div class="feature-bg"></div>
+                            <div class="card-3d-container">
+                                <div class="feature-icon">
+                                    <div class="performance-icon">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                        <div class="icon-glow"></div>
+                                    </div>
+                                </div>
+                                <h4>Performance Analysis</h4>
+                                <p>Compare O(n²) vs O(n log n) implementations with detailed metrics</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card analytics-card">
+                            <div class="feature-bg"></div>
+                            <div class="card-3d-container">
+                                <div class="feature-icon">
+                                    <div class="timeline-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                        <div class="icon-glow"></div>
+                                    </div>
+                                </div>
+                                <h4>Timeline Visualization</h4>
+                                <p>Interactive job scheduling timeline with profit calculations</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card multi-card">
+                            <div class="feature-bg"></div>
+                            <div class="card-3d-container">
+                                <div class="feature-icon">
+                                    <div class="applications-icon">
+                                        <i class="fas fa-globe-americas"></i>
+                                        <div class="icon-glow"></div>
+                                    </div>
+                                </div>
+                                <h4>Real-World Applications</h4>
+                                <p>Amazon Flash Sales, Manufacturing, AWS Lambda scheduling examples</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="futuristic-footer">
+            <div class="footer-glow"></div>
+            <p>&copy; 2024 Aurora's Higher Education and Research Academy | Department of Computer Science and Engineering</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate problem cubes on hover
+            const problemCubes = document.querySelectorAll('.problem-cube');
+            problemCubes.forEach(cube => {
+                cube.addEventListener('mouseenter', function() {
+                    this.style.transform = 'rotateY(15deg) rotateX(10deg) translateZ(20px)';
+                });
+                cube.addEventListener('mouseleave', function() {
+                    this.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0px)';
+                });
+            });
+
+            // Animate feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // Glitch effect for title
+            const glitchText = document.querySelector('.glitch-text');
+            setInterval(() => {
+                glitchText.classList.add('glitch-active');
+                setTimeout(() => {
+                    glitchText.classList.remove('glitch-active');
+                }, 200);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

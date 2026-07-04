@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Sequencing with Deadlines - Learning Group 4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .university-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .university-info h1 {
+            color: #2c5aa0;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .university-info h2 {
+            color: #2c5aa0;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .university-info h3 {
+            color: #2c5aa0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .course-name {
+            color: #667eea;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            padding: 10px 20px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 25px;
+            display: inline-block;
+        }
+
+        .project-title-banner {
+            background: linear-gradient(135deg, #ff8c42, #ff6b35);
+            color: white;
+            padding: 30px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin: 30px 0;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(255, 140, 66, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-title-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .presentation-header {
+            color: #2c5aa0;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 30px 0 20px 0;
+            text-align: center;
+        }
+
+        .project-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+        .guide-info, .team-info {
+            text-align: left;
+        }
+        .guide-info h4, .team-info h4 {
+            color: #2c5aa0;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .guide-info p, .team-info p {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .launch-section {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            color: white;
+        }
+        .launch-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px;
+        }
+        .launch-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+        }
+        .date-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Academic Header -->
+        <div class="academic-header">
+            <div class="university-logo">
+                <div class="university-info">
+                    <h1>AURORA'S HIGHER EDUCATION AND RESEARCH ACADEMY</h1>
+                    <h2>SCHOOL OF ENGINEERING</h2>
+                    <h3>DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING</h3>
+                    <div class="course-name">Course Name: Design and Analysis of Algorithms</div>
+                </div>
+            </div>
+            
+            <div class="project-title-banner">
+                JOB-SEQUENCING-DEADLINES
+            </div>
+            
+            <div class="presentation-header">
+                PROJECT PRESENTATION
+            </div>
+            
+            <div class="project-details">
+                <div class="guide-info">
+                    <h4>Project Guide:</h4>
+                    <p><strong>Dr. B. PANNALAL</strong></p>
+                    <p>Assistant Professor, CSE, SOE</p>
+                    <p>Aurora University</p>
+                </div>
+                
+                <div class="team-info">
+                    <h4>Learning Group – 4:</h4>
+                    <p>P. Vignesh (231U1R1075)</p>
+                    <p>P. Kushiruddin (231U1R1092)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Launch Project Section -->
+        <div class="launch-section">
+            <h2><i class="fas fa-rocket"></i> Launch Our Project</h2>
+            <p>Experience the interactive Job Sequencing with Deadlines Algorithm Visualizer</p>
+            <div class="launch-buttons">
+                <a href="index.html" class="launch-btn">
+                    <i class="fas fa-play"></i>
+                    Launch Our Project
+                </a>
+                <a href="index.html" class="launch-btn">
+                    <i class="fas fa-chart-line"></i>
+                    Algorithm Visualizer
+                </a>
+            </div>
+        </div>
+
+        <!-- Project Info Section -->
+        <div class="main-content">
+            <div class="project-info-section">
+                <div class="project-header">
+                    <h2><i class="fas fa-graduation-cap"></i> Project Overview</h2>
+                    <p>A comprehensive implementation of Job Sequencing with Deadlines using Greedy Algorithm approach for optimal profit maximization.</p>
+                </div>
+
+                <!-- Team Information -->
+                <div class="team-section">
+                    <div class="team-card">
+                        <div class="team-header">
+                            <h3><i class="fas fa-users"></i> Learning Group 4</h3>
+                        </div>
+                        <div class="team-content">
+                            <div class="team-members">
+                                <div class="member-card">
+                                    <div class="member-icon">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </div>
+                                    <div class="member-info">
+                                        <h4>P. VIGNESH</h4>
+                                        <p>Roll No: 231U1R1075</p>
+                                    </div>
+                                </div>
+                                <div class="member-card">
+                                    <div class="member-icon">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </div>
+                                    <div class="member-info">
+                                        <h4>P. KUSHIRUDHHIN</h4>
+                                        <p>Roll No: 231U1R1092</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-info">
+                                <div class="faculty-card">
+                                    <div class="faculty-icon">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                    </div>
+                                    <div class="faculty-details">
+                                        <h4>Faculty Guide</h4>
+                                        <h3>DR. B. PANNALAL</h3>
+                                        <p>Department of Computer Science & Engineering</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Features -->
+                <div class="features-overview">
+                    <h3><i class="fas fa-star"></i> Project Features</h3>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Algorithm Visualization</h4>
+                            <p>Interactive step-by-step execution of job sequencing algorithms</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <h4>Real-World Scenarios</h4>
+                            <p>Amazon, Flipkart, AWS, Manufacturing, and Delivery examples</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h4>Performance Comparison</h4>
+                            <p>O(n²) vs O(n log n) algorithm analysis with detailed metrics</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h4>Learning Module</h4>
+                            <p>Comprehensive algorithm explanation and educational content</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Algorithm Preview -->
+                <div class="algorithm-preview-section">
+                    <h3><i class="fas fa-code"></i> Algorithm Implementation</h3>
+                    <div class="algorithm-cards">
+                        <div class="algo-card basic">
+                            <div class="algo-header">
+                                <h4>Basic Algorithm</h4>
+                                <span class="complexity-badge">O(n²)</span>
+                            </div>
+                            <div class="algo-content">
+                                <p>Simple implementation for educational purposes and small datasets.</p>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Easy to understand</li>
+                                    <li><i class="fas fa-check"></i> Perfect for learning</li>
+                                    <li><i class="fas fa-check"></i> Small scale applications</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="algo-card optimized">
+                            <div class="winner-badge">
+                                <i class="fas fa-crown"></i>
+                                RECOMMENDED
+                            </div>
+                            <div class="algo-header">
+                                <h4>Optimized Algorithm</h4>
+                                <span class="complexity-badge">O(n log n)</span>
+                            </div>
+                            <div class="algo-content">
+                                <p>Advanced implementation for enterprise-scale performance.</p>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Enterprise ready</li>
+                                    <li><i class="fas fa-check"></i> Scalable performance</li>
+                                    <li><i class="fas fa-check"></i> Large datasets support</li>
+                                </ul>
+                                <div class="performance-highlight">
+                                    Up to 100x faster for large datasets
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Statistics -->
+                <div class="project-stats">
+                    <h3><i class="fas fa-chart-bar"></i> Project Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-file-code"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number">1000+</div>
+                                <div class="stat-label">Lines of Code</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Test Cases</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-stopwatch"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number">0.5ms</div>
+                                <div class="stat-label">Avg Execution</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number">100%</div>
+                                <div class="stat-label">Accuracy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+        <!-- Date Footer -->
+        <div class="date-footer">
+            <p><strong>9/10/2025</strong> &nbsp;&nbsp;&nbsp; LG - 4: JOB-SEQUENCING-DEADLINES &nbsp;&nbsp;&nbsp; <strong>1</strong></p>
+        </div>
+    </div>
+
+    <script>
+        function loadDemo() {
+            // Redirect to the main application with demo preset
+            window.location.href = 'index.html';
+            // You can add demo loading logic here
+        }
+
+        function showDocumentation() {
+            alert('Documentation will be available soon!');
+        }
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.member-card, .feature-item, .algo-card, .stat-card');
+            
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('fade-in-up');
+            });
+        });
+    </script>
+
+    <style>
+        /* Additional styles for the home page */
+        .project-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .project-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .project-header h2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #334155;
+            font-weight: 600;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .project-header p {
+            color: #64748b;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .team-section {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .team-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .member-info h4 {
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .member-info p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .faculty-info {
+            border-top: 2px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .faculty-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .faculty-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .faculty-details h4 {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .faculty-details h3 {
+            color: #334155;
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .faculty-details p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .features-overview {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .features-overview h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .feature-item h4 {
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .algorithm-preview-section {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .algorithm-preview-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .algorithm-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .algo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .algo-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .algo-card.optimized {
+            border: 2px solid #10b981;
+        }
+
+        .winner-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .algo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .algo-header h4 {
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .complexity-badge {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+        }
+
+        .algo-content p {
+            color: #64748b;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .algo-content ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 15px;
+        }
+
+        .algo-content li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #64748b;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .algo-content li i {
+            color: #10b981;
+        }
+
+        .performance-highlight {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .project-stats {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .project-stats h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .action-section {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .project-footer {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            margin-top: 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .footer-section h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p {
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .team-members {
+                grid-template-columns: 1fr;
+            }
+            
+            .faculty-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .algorithm-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Sequencing with Deadlines - Algorithm Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-clock"></i>
+                    <h1>Job Sequencing Optimizer</h1>
+                </div>
+                <div class="header-subtitle">
+                    <p>Maximize profit with deadline constraints using Greedy Algorithm</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="visualizer">
+                <i class="fas fa-chart-line"></i>
+                Algorithm Visualizer
+            </button>
+            <button class="nav-tab" data-tab="scenarios">
+                <i class="fas fa-store"></i>
+                Real-World Scenarios
+            </button>
+            <button class="nav-tab" data-tab="comparison">
+                <i class="fas fa-balance-scale"></i>
+                Performance Comparison
+            </button>
+            <button class="nav-tab" data-tab="learn">
+                <i class="fas fa-graduation-cap"></i>
+                Learn Algorithm
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Algorithm Visualizer Tab -->
+            <div class="tab-content active" id="visualizer">
+                <div class="control-panel">
+                    <div class="input-section">
+                        <h3><i class="fas fa-plus-circle"></i> Add Jobs</h3>
+                        <div class="job-input">
+                            <div class="input-group">
+                                <label>Job ID</label>
+                                <input type="text" id="jobId" placeholder="e.g., J1">
+                            </div>
+                            <div class="input-group">
+                                <label>Profit ($)</label>
+                                <input type="number" id="jobProfit" placeholder="e.g., 100">
+                            </div>
+                            <div class="input-group">
+                                <label>Deadline</label>
+                                <input type="number" id="jobDeadline" placeholder="e.g., 3">
+                            </div>
+                            <button class="btn btn-primary" onclick="addJob()">
+                                <i class="fas fa-plus"></i> Add Job
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="preset-section">
+                        <h3><i class="fas fa-magic"></i> Quick Start</h3>
+                        <div class="preset-buttons">
+                            <button class="btn btn-secondary" onclick="loadPreset('amazon')">
+                                <i class="fab fa-amazon"></i> Amazon Flash Sale
+                            </button>
+                            <button class="btn btn-secondary" onclick="loadPreset('flipkart')">
+                                <i class="fas fa-shopping-cart"></i> Flipkart Sale
+                            </button>
+                            <button class="btn btn-secondary" onclick="loadPreset('manufacturing')">
+                                <i class="fas fa-industry"></i> Manufacturing
+                            </button>
+                            <button class="btn btn-secondary" onclick="loadPreset('custom')">
+                                <i class="fas fa-random"></i> Random Jobs
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-controls">
+                        <h3><i class="fas fa-play-circle"></i> Algorithm Controls</h3>
+                        <div class="control-buttons">
+                            <button class="btn btn-success" onclick="runBasicAlgorithm()">
+                                <i class="fas fa-play"></i> Run Basic O(n²)
+                            </button>
+                            <button class="btn btn-success" onclick="runOptimizedAlgorithm()">
+                                <i class="fas fa-rocket"></i> Run Optimized O(n log n)
+                            </button>
+                            <button class="btn btn-warning" onclick="compareAlgorithms()">
+                                <i class="fas fa-balance-scale"></i> Compare Both
+                            </button>
+                            <button class="btn btn-danger" onclick="clearAll()">
+                                <i class="fas fa-trash"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visualization-area">
+                    <div class="jobs-table-container">
+                        <h3><i class="fas fa-table"></i> Job List</h3>
+                        <div class="table-wrapper">
+                            <table class="jobs-table" id="jobsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Job ID</th>
+                                        <th>Profit ($)</th>
+                                        <th>Deadline</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="jobsTableBody">
+                                    <!-- Jobs will be added here dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="schedule-visualization">
+                        <h3><i class="fas fa-calendar-alt"></i> Schedule Visualization</h3>
+                        <div class="timeline-container" id="timelineContainer">
+                            <!-- Timeline will be generated here -->
+                        </div>
+                    </div>
+
+                    <div class="results-panel">
+                        <div class="result-card" id="basicResults">
+                            <h4><i class="fas fa-chart-bar"></i> Basic Algorithm Results</h4>
+                            <div class="result-content">
+                                <div class="metric">
+                                    <span class="metric-label">Total Profit:</span>
+                                    <span class="metric-value" id="basicProfit">$0</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Jobs Scheduled:</span>
+                                    <span class="metric-value" id="basicJobs">0</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Execution Time:</span>
+                                    <span class="metric-value" id="basicTime">0ms</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-card" id="optimizedResults">
+                            <h4><i class="fas fa-rocket"></i> Optimized Algorithm Results</h4>
+                            <div class="result-content">
+                                <div class="metric">
+                                    <span class="metric-label">Total Profit:</span>
+                                    <span class="metric-value" id="optimizedProfit">$0</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Jobs Scheduled:</span>
+                                    <span class="metric-value" id="optimizedJobs">0</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Execution Time:</span>
+                                    <span class="metric-value" id="optimizedTime">0ms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-World Scenarios Tab -->
+            <div class="tab-content" id="scenarios">
+                <div class="scenarios-grid">
+                    <div class="scenario-card" onclick="loadScenario('amazon')">
+                        <div class="scenario-icon">
+                            <i class="fab fa-amazon"></i>
+                        </div>
+                        <h3>Amazon Flash Sale</h3>
+                        <p>High-value orders processing with delivery capacity constraints</p>
+                        <div class="scenario-stats">
+                            <span>8 Jobs</span>
+                            <span>Max Profit: $2,800</span>
+                        </div>
+                    </div>
+
+                    <div class="scenario-card" onclick="loadScenario('flipkart')">
+                        <div class="scenario-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>Flipkart Big Billion Days</h3>
+                        <p>Festival sale order prioritization for maximum revenue</p>
+                        <div class="scenario-stats">
+                            <span>10 Jobs</span>
+                            <span>Max Profit: $4,200</span>
+                        </div>
+                    </div>
+
+                    <div class="scenario-card" onclick="loadScenario('aws')">
+                        <div class="scenario-icon">
+                            <i class="fab fa-aws"></i>
+                        </div>
+                        <h3>AWS Lambda Scheduling</h3>
+                        <p>Cloud compute resource allocation for profitable tasks</p>
+                        <div class="scenario-stats">
+                            <span>6 Jobs</span>
+                            <span>Max Profit: $1,950</span>
+                        </div>
+                    </div>
+
+                    <div class="scenario-card" onclick="loadScenario('manufacturing')">
+                        <div class="scenario-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <h3>Manufacturing Plant</h3>
+                        <p>Production scheduling for high-margin products</p>
+                        <div class="scenario-stats">
+                            <span>7 Jobs</span>
+                            <span>Max Profit: $3,100</span>
+                        </div>
+                    </div>
+
+                    <div class="scenario-card" onclick="loadScenario('delivery')">
+                        <div class="scenario-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Delivery Service</h3>
+                        <p>Route optimization for time-sensitive deliveries</p>
+                        <div class="scenario-stats">
+                            <span>9 Jobs</span>
+                            <span>Max Profit: $2,650</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Comparison Tab -->
+            <div class="tab-content" id="comparison">
+                <div class="comparison-container">
+                    <div class="performance-chart">
+                        <h3><i class="fas fa-chart-line"></i> Algorithm Performance Comparison</h3>
+                        <canvas id="performanceChart" width="600" height="250"></canvas>
+                    </div>
+                    
+                    <div class="complexity-analysis">
+                        <div class="complexity-card">
+                            <h4>Basic Algorithm O(n²)</h4>
+                            <div class="complexity-info">
+                                <div class="complexity-metric">
+                                    <span class="label">Time Complexity:</span>
+                                    <span class="value">O(n²)</span>
+                                </div>
+                                <div class="complexity-metric">
+                                    <span class="label">Space Complexity:</span>
+                                    <span class="value">O(n)</span>
+                                </div>
+                                <div class="complexity-metric">
+                                    <span class="label">Best for:</span>
+                                    <span class="value">Small datasets (&lt; 50 jobs)</span>
+                                </div>
+                                <div class="complexity-metric">
+                                    <span class="label">Real-world use:</span>
+                                    <span class="value">Small businesses, prototypes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="complexity-card">
+                            <h4>Optimized Algorithm O(n log n)</h4>
+                            <div class="complexity-info">
+                                <div class="complexity-metric">
+                                    <span class="label">Time Complexity:</span>
+                                    <span class="value">O(n log n)</span>
+                                </div>
+                                <div class="complexity-metric">
+                                    <span class="label">Space Complexity:</span>
+                                    <span class="value">O(n)</span>
+                                </div>
+                                <div class="complexity-metric">
+                                    <span class="label">Best for:</span>
+                                    <span class="value">Large datasets (&gt; 50 jobs)</span>
+                                </div>
+                                <div class="complexity-metric">
+                                    <span class="label">Real-world use:</span>
+                                    <span class="value">Enterprise, production systems</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendation Section -->
+                    <div class="recommendation-section">
+                        <h3><i class="fas fa-trophy"></i> Which Algorithm is Best?</h3>
+                        <div class="recommendation-grid">
+                            <div class="recommendation-card winner">
+                                <div class="recommendation-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <h4>🏆 WINNER: Optimized Algorithm</h4>
+                                <p><strong>Best for Real-World Applications</strong></p>
+                                <ul>
+                                    <li>✅ Amazon Flash Sales (1000+ orders)</li>
+                                    <li>✅ Flipkart Big Billion Days (5000+ products)</li>
+                                    <li>✅ AWS Lambda Scheduling (scalable)</li>
+                                    <li>✅ Manufacturing Plants (complex schedules)</li>
+                                    <li>✅ Delivery Services (route optimization)</li>
+                                </ul>
+                                <div class="performance-highlight">
+                                    <strong>Up to 100x faster</strong> for large datasets
+                                </div>
+                            </div>
+
+                            <div class="recommendation-card">
+                                <div class="recommendation-icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <h4>Basic Algorithm</h4>
+                                <p><strong>Good for Learning & Small Scale</strong></p>
+                                <ul>
+                                    <li>📚 Educational purposes</li>
+                                    <li>🔬 Algorithm understanding</li>
+                                    <li>🏪 Small business (< 50 jobs)</li>
+                                    <li>🧪 Prototyping and testing</li>
+                                </ul>
+                                <div class="performance-note">
+                                    Simple but becomes slow with more jobs
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="final-verdict">
+                            <div class="verdict-content">
+                                <h4><i class="fas fa-lightbulb"></i> Final Verdict</h4>
+                                <p><strong>For ALL real-world scenarios, use the Optimized Algorithm!</strong></p>
+                                <p>It's faster, more scalable, and handles enterprise-level workloads efficiently. The basic algorithm is only useful for learning purposes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learn Algorithm Tab -->
+            <div class="tab-content" id="learn">
+                <div class="learning-content">
+                    <div class="algorithm-explanation">
+                        <h3><i class="fas fa-brain"></i> Algorithm Overview</h3>
+                        <div class="explanation-card">
+                            <h4>Problem Statement</h4>
+                            <p>Given n jobs with profits and deadlines, schedule jobs to maximize total profit while ensuring no job exceeds its deadline.</p>
+                        </div>
+
+                        <div class="explanation-card">
+                            <h4>Greedy Strategy</h4>
+                            <ol>
+                                <li>Sort jobs by profit in descending order</li>
+                                <li>For each job, find the latest available time slot ≤ deadline</li>
+                                <li>Schedule the job if a slot is available</li>
+                            </ol>
+                        </div>
+
+                        <div class="explanation-card">
+                            <h4>Algorithm Steps</h4>
+                            <div class="steps-container">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h5>Sort by Profit</h5>
+                                        <p>Arrange jobs in descending order of profit to prioritize high-value jobs</p>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h5>Find Time Slot</h5>
+                                        <p>For each job, search for the latest available slot before its deadline</p>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h5>Schedule Job</h5>
+                                        <p>If a slot is found, schedule the job and add its profit to the total</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="explanation-card">
+                            <h4>Real-World Applications</h4>
+                            <div class="applications-grid">
+                                <div class="application">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <h5>E-commerce</h5>
+                                    <p>Prioritize high-value orders during flash sales</p>
+                                </div>
+                                <div class="application">
+                                    <i class="fas fa-cloud"></i>
+                                    <h5>Cloud Computing</h5>
+                                    <p>Allocate compute resources to profitable tasks</p>
+                                </div>
+                                <div class="application">
+                                    <i class="fas fa-industry"></i>
+                                    <h5>Manufacturing</h5>
+                                    <p>Schedule high-margin products before deadlines</p>
+                                </div>
+                                <div class="application">
+                                    <i class="fas fa-truck"></i>
+                                    <h5>Logistics</h5>
+                                    <p>Optimize delivery schedules for maximum efficiency</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
